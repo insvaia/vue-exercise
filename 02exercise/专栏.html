@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>专栏分类</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+    div {
+      text-align: center;
+    }
+
+    table {
+      margin: 0 auto;
+    }
+
+    ul {
+      margin-top: 20px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <h3>专栏分类</h3>
+    <div>
+      <!-- 使用 v-model 来绑定复选框的选择 -->
+      <label v-for="(item, index) in columns" :key="index">
+        <input type="checkbox" v-model="arrCheck" :value="item">
+        {{ item }}
+      </label>
+    </div>
+    <!-- 使用 v-for 动态显示选中的专栏 -->
+    <ul>
+      <li v-for="(item, index) in arrCheck" :key="index">{{ item }}</li>
+    </ul>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+  <script>
+    const app = new Vue({
+      el: '#app',
+      data: {
+        arrCheck: [],  // 存储选中的分类
+        columns: ["科幻", "喜剧", "动漫", "冒险", "科技", "军事", "娱乐", "奇闻"]
+      }
+    })
+  </script>
+</body>
+
+</html>
